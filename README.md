@@ -1,37 +1,46 @@
-# Student Management REST API
+# 🎓 Student Management System
 
-A professional RESTful API built with FastAPI and SQLAlchemy to manage student records. This project demonstrates backend development fundamentals, CRUD operations, database integration, data validation, error handling, and automated testing.
+A Student Management System built with **Python, FastAPI, SQLAlchemy, SQLite, and Streamlit**. This project provides RESTful APIs and an interactive web dashboard to manage student records efficiently.
 
-## Features
+## 🚀 Live Demo
 
-- Create new student records.
-- Retrieve all students.
-- Retrieve a student by ID.
-- Update existing student information.
-- Delete student records.
-- Search students by name, email, or course.
-- Pagination using skip and limit.
-- Email uniqueness validation.
-- Input validation using Pydantic.
-- Centralized database session management.
-- Error handling with appropriate HTTP status codes.
-- Automated API testing using Pytest.
+**Try the application here:**
 
-## Tech Stack
+[🌐 Student Management System — Live App](https://student-management-api-ghnnbb5hfab9s7eyjy5dmt.streamlit.app/)
+
+## 📂 GitHub Repository
+
+[View Source Code on GitHub](https://github.com/aribamuskan/student-management-api)
+
+## ✨ Features
+
+- **Dashboard:** View total students, active students, and available courses.
+- **Add Students:** Register new students with validated information.
+- **View Students:** Display student records in a structured table.
+- **Search Students:** Search by student name, email, or course.
+- **Update Students:** Edit existing student information.
+- **Delete Students:** Remove student records.
+- **RESTful API:** Perform CRUD operations through FastAPI endpoints.
+- **Data Validation:** Validate request data using Pydantic.
+- **Database Management:** Store and manage records using SQLAlchemy ORM and SQLite.
+- **Error Handling:** Handle invalid requests, duplicate emails, and missing records.
+- **Automated Testing:** Test API functionality using Pytest.
+
+## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python 3.12 | Programming Language |
-| FastAPI | REST API Framework |
-| SQLAlchemy | ORM |
+| Python | Core programming language |
+| FastAPI | REST API development |
+| Streamlit | Interactive web dashboard |
+| SQLAlchemy | ORM and database operations |
 | SQLite | Database |
-| Pydantic | Data Validation |
-| Pydantic Settings | Configuration Management |
-| Uvicorn | ASGI Server |
-| Pytest | Automated Testing |
-| HTTPX | API Testing Support |
+| Pydantic | Data validation |
+| Uvicorn | ASGI server |
+| Pytest | Automated testing |
+| Git & GitHub | Version control |
 
-## Project Structure
+## 🏗️ Project Architecture
 
 ```text
 student-management-api/
@@ -59,50 +68,63 @@ student-management-api/
 │   └── main.py
 │
 ├── tests/
-│   ├── __init__.py
 │   └── test_students.py
 │
+├── streamlit_app.py
+├── requirements.txt
 ├── .env
 ├── .gitignore
-├── requirements.txt
 └── README.md
 ```
 
-## Installation and Setup
+## 🔗 API Endpoints
 
-### 1. Clone the Repository
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/students/` | Create a student |
+| GET | `/api/v1/students/` | Get all students |
+| GET | `/api/v1/students/{student_id}` | Get student by ID |
+| GET | `/api/v1/students/search` | Search students |
+| PATCH | `/api/v1/students/{student_id}` | Update student |
+| DELETE | `/api/v1/students/{student_id}` | Delete student |
+| GET | `/` | Home endpoint |
+| GET | `/health` | Health check |
+
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/aribamuskan/student-management-api.git
 ```
 
-### 2. Navigate to the Project
+### 2. Navigate to the project directory
 
 ```bash
 cd student-management-api
 ```
 
-### 3. Create a Virtual Environment
+### 3. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activate Virtual Environment
+### 4. Activate the virtual environment
 
-Windows PowerShell:
+**Windows PowerShell:**
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 5. Install Dependencies
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure Environment Variables
+### 6. Configure environment variables
 
 Create a `.env` file in the project root:
 
@@ -113,96 +135,49 @@ DATABASE_URL="sqlite:///./students.db"
 DEBUG=True
 ```
 
-### 7. Run the Application
+### 7. Run the FastAPI backend
 
 ```bash
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
-The API will be available at:
+Open the API documentation:
 
-`http://127.0.0.1:8000`
+- Swagger UI: `http://127.0.0.1:8000/docs`
+- ReDoc: `http://127.0.0.1:8000/redoc`
 
-## API Documentation
+### 8. Run the Streamlit dashboard
 
-FastAPI automatically generates interactive API documentation.
-
-- Swagger UI: `/docs`
-- ReDoc: `/redoc`
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Welcome endpoint |
-| GET | `/health` | Health check |
-| POST | `/api/v1/students/` | Create student |
-| GET | `/api/v1/students/` | Get all students |
-| GET | `/api/v1/students/{id}` | Get student by ID |
-| GET | `/api/v1/students/search?search=Ali` | Search students |
-| PATCH | `/api/v1/students/{id}` | Update student |
-| DELETE | `/api/v1/students/{id}` | Delete student |
-
-## Example Request
-
-### Create Student
-
-**POST** `/api/v1/students/`
-
-Request Body:
-
-```json
-{
-    "name": "Ali Ahmed",
-    "email": "ali@example.com",
-    "age": 22,
-    "course": "Software Engineering",
-    "marks": 85.5
-}
-```
-
-## Automated Testing
-
-This project includes automated tests for the main API functionalities.
-
-Run tests using:
+Open another terminal, activate the virtual environment, and run:
 
 ```bash
-python -m pytest -v
+streamlit run streamlit_app.py
 ```
 
-### Test Results
+The dashboard will open in your browser.
 
-- Total Tests: 8
-- Passed: 8
-- Failed: 0
+## 🧪 Run Tests
 
-All 8 automated tests passed successfully.
+Execute the automated test suite:
 
-## Learning Outcomes
+```bash
+pytest -v
+```
 
-Through this project, the following backend development concepts were implemented:
+## 🎯 Project Purpose
 
-- RESTful API Development
-- CRUD Operations
-- SQLAlchemy ORM
-- Database Integration
-- Pydantic Data Validation
-- Dependency Injection
-- Service Layer Architecture
-- Exception Handling
-- API Testing
-- Environment Configuration
+This project was developed to strengthen practical skills in backend development, REST API design, database integration, data validation, and interactive dashboard development.
 
-## Future Improvements
+It demonstrates the implementation of a structured backend architecture combined with a user-friendly Streamlit interface.
 
-- User Authentication and Authorization
-- JWT-based Security
-- PostgreSQL Integration
-- Database Migrations with Alembic
-- Docker Containerization
-- CI/CD Pipeline
+## 👩‍💻 Developer
 
-## Author
+**Ariba Saleem**
 
-Developed as part of a practical Backend Development and AI Engineering portfolio.
+BS Software Engineering Student
+
+GitHub: [@aribamuskan](https://github.com/aribamuskan)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
